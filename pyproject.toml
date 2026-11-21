@@ -1,0 +1,30 @@
+[project]
+name = "bt-kvm"
+version = "0.1.0"
+description = "Windows BLE HID keyboard & mouse switcher for Android and iPhone"
+authors = [
+    { name = "Lanzxr", email = "lan_zxr@163.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "pillow>=13.0.0",
+    "pystray>=0.19.5",
+    "winrt-runtime>=4.2.0",
+    "winrt-windows-devices-bluetooth>=4!10.0.28000.2957",
+    "winrt-windows-devices-bluetooth-genericattributeprofile>=4!10.0.28000.2957",
+    "winrt-windows-foundation>=4!10.0.28000.2957",
+    "winrt-windows-foundation-collections>=4!10.0.28000.2957",
+    "winrt-windows-storage-streams>=4!10.0.28000.2957",
+]
+
+[project.scripts]
+bt-kvm = "bt_kvm:main"
+
+[build-system]
+requires = ["uv_build>=0.12.0,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.22.3",
+]
